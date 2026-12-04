@@ -7,7 +7,6 @@ import {
   useSrefActive,
   pushStateLocationPlugin,
 } from '@uirouter/react';
-// import { visualizer } from '@uirouter/visualizer';
 import './index.css';
 import * as serviceWorker from './serviceWorker';
 import 'bootstrap/dist/css/bootstrap.min.css';
