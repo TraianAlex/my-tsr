@@ -25,6 +25,7 @@ import { WatchList } from './apps/watch-list/WatchList';
 import ListInvited from './apps/list-invited/ListInvited';
 import { GoogleSheets } from './apps/google-sheets/GoogleSheets';
 import { Home } from './components/Home';
+import { CloudflareWorkers } from './cloudflare/cloudflare';
 
 const config = (router: any) => {
   // Specify the initial route when the initial URL matched no state
@@ -47,6 +48,7 @@ export type NavProps = {
   watchList: object;
   listInvited: object;
   googleSheets: object;
+  cloudflareWorkers: object;
 };
 
 type LinkState = {
@@ -70,6 +72,11 @@ const App = () => {
   const watchList = useSrefActive('watch-list', {}, activeClass);
   const listInvited = useSrefActive('list-invited', {}, activeClass);
   const googleSheets = useSrefActive('google-sheets', {}, activeClass);
+  const cloudflareWorkers = useSrefActive(
+    'cloudflare-workers',
+    {},
+    activeClass,
+  );
 
   return (
     <div>
@@ -88,6 +95,7 @@ const App = () => {
         watchList={watchList}
         listInvited={listInvited}
         googleSheets={googleSheets}
+        cloudflareWorkers={cloudflareWorkers}
       />
       <UIView />
     </div>
@@ -148,6 +156,12 @@ const googleSheetsState: LinkState = {
   component: GoogleSheets,
 };
 
+const cloudflareWorkersState: LinkState = {
+  name: 'cloudflare-workers',
+  url: '/cloudflare-workers',
+  component: CloudflareWorkers,
+};
+
 const container = document.getElementById('root');
 if (!container) {
   throw new Error('Root element #root not found');
@@ -171,6 +185,7 @@ createRoot(container).render(
         watchListState,
         listInvitedState,
         googleSheetsState,
+        cloudflareWorkersState,
       ]}
       config={config}
     >

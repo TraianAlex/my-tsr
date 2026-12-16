@@ -15,6 +15,7 @@ export const Navigation = ({
   watchList,
   listInvited,
   googleSheets,
+  cloudflareWorkers,
 }: NavProps) => {
   return (
     <Navbar bg="light" expand="lg" collapseOnSelect>
@@ -47,6 +48,10 @@ export const Navigation = ({
             <NavDropdown.Item href="#action/3.4">
               Separated link
             </NavDropdown.Item>
+          </NavDropdown>
+          <NavDropdown title="Cloudflare" id="basic-nav-dropdown">
+            <NavDropdown.Item {...cloudflareWorkers}>Workers</NavDropdown.Item>
+            <NavDropdown.Divider />
           </NavDropdown>
         </Nav>
       </Navbar.Collapse>
