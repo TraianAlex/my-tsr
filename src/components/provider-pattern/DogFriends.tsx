@@ -1,4 +1,3 @@
-import React from 'react';
 import { Container } from 'react-bootstrap';
 import DogDataProvider, { useDogProviderState } from './DogDataProvider';
 import { IDog, Status } from './dog.interface';

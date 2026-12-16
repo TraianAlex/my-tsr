@@ -1,4 +1,3 @@
-import React from 'react';
 import { IDog } from './dog.interface';
 
 interface ProfileCardProps {

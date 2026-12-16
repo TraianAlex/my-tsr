@@ -1,4 +1,3 @@
-import React from 'react';
 import { todoStore, TodosState } from './TodoStore';
 import TodoList from './TodoList';
 import NewTodoForm from './NewTodo';
@@ -33,7 +32,7 @@ export const todoDeleteHandler = (todoId: string) => {
   });
 };
 
-export const Todos: React.FC = () => {
+export const Todos = () => {
   console.log('render Todos');
 
   return (

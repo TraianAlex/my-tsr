@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import TodoList from './TodoList';
 import NewTodoForm from './NewTodo';
 import { Container } from 'react-bootstrap';
@@ -16,7 +16,7 @@ const initPageInfo = async () => {
   setSubTitle(toCamelCase(body.title));
 };
 
-export const Todos: React.FC = () => {
+export const Todos = () => {
   const mounted = useRef(false);
 
   useEffect(() => {

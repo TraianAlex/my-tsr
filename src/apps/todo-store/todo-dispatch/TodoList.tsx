@@ -1,11 +1,10 @@
-import React from 'react';
 import { useSelector } from './store';
 import { DELETE_TODO, todoStore } from './TodoStore';
 import styled from 'styled-components';
 
 const { dispatch } = todoStore;
 
-const TodoList: React.FC = () => {
+const TodoList = () => {
   const todos = useSelector(todoStore, 'todos');
 
   const todoDeleteHandler = (todoId: string) => {

@@ -7,7 +7,7 @@ interface IProps {
   people: Props['people'];
 }
 
-const AddToList: React.FC<IProps> = ({ setPeople, people }) => {
+const AddToList = ({ setPeople, people }: IProps) => {
   const [input, setInput] = useState({
     name: '',
     age: '',

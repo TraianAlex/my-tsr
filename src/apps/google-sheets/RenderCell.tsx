@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { setTarget3, setTarget4, useStore } from './sheetStore';
 import { getSheetData } from './utils';
 

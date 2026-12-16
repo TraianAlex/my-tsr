@@ -1,4 +1,3 @@
-import React from 'react';
 import {
   LoaderContainer,
   BallOne,
@@ -15,7 +14,7 @@ interface LoaderProps {
   isInherit?: boolean;
 }
 
-const Loader: React.FC<LoaderProps> = ({ isInherit }) => (
+const Loader = ({ isInherit }: LoaderProps) => (
   <LoaderContainer isInherit={isInherit}>
     <BallOne />
     <BallTwo />

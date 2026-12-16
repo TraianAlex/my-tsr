@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+/// <reference types="googlemaps" />
+import { ChangeEvent, FormEvent, useState } from 'react';
 import axios from 'axios';
 import styled from 'styled-components';
 import { Container } from 'react-bootstrap';
@@ -11,10 +12,10 @@ type GoogleGeocodingResponse = {
 export default function Map() {
   const [address, setAddress] = useState('');
 
-  const updateAddress = (event: React.ChangeEvent<HTMLInputElement>) =>
+  const updateAddress = (event: ChangeEvent<HTMLInputElement>) =>
     setAddress(event.target.value);
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
 
     axios

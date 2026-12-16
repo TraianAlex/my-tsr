@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import TodoList from './TodoList';
 import NewTodoForm from './NewTodo';
 import { Container } from 'react-bootstrap';
@@ -11,7 +11,7 @@ interface TodoState {
   text: string;
 }
 
-const Todos: React.FC = () => {
+const Todos = () => {
   const [title] = useState<string>('Default state');
   const [todos, setTodos] = useState<TodoState[]>([]);
   const [list, setList] = useState<string[]>([]);

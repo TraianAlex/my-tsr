@@ -1,8 +1,7 @@
-import React from 'react';
 import { Navbar, Nav, NavDropdown } from 'react-bootstrap';
 import { NavProps } from '../index';
 
-export const Navigation: React.FC<NavProps> = ({
+export const Navigation = ({
   home,
   table,
   filter,
@@ -16,7 +15,7 @@ export const Navigation: React.FC<NavProps> = ({
   watchList,
   listInvited,
   googleSheets,
-}) => {
+}: NavProps) => {
   return (
     <Navbar bg="light" expand="lg" collapseOnSelect>
       <Navbar.Brand {...home} className="ml-3">
@@ -31,7 +30,7 @@ export const Navigation: React.FC<NavProps> = ({
             <NavDropdown.Item {...filter}>Filter</NavDropdown.Item>
           </NavDropdown>
           <NavDropdown title="Components" id="basic-nav-dropdown">
-          <NavDropdown.Item {...map}>Google Map</NavDropdown.Item>
+            <NavDropdown.Item {...map}>Google Map</NavDropdown.Item>
             <NavDropdown.Item {...radioImage}>Radio Image</NavDropdown.Item>
             <NavDropdown.Item {...radioImage2}>Radio Image2</NavDropdown.Item>
             <NavDropdown.Item {...profile}>Profile</NavDropdown.Item>

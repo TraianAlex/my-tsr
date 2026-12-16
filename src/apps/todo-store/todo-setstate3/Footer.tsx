@@ -1,4 +1,3 @@
-import React from 'react';
 import { Count2 } from './Count2';
 import { useStore } from './TodoStore';
 import { clearCookies, randomString } from './utils';

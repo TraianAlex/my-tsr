@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import TodoList from './TodoList';
 import NewTodo from './NewTodo';
 import { Container } from 'react-bootstrap';
@@ -8,7 +8,7 @@ interface TodoState {
   text: string;
 }
 
-export const Todo: React.FC = () => {
+export const Todo = () => {
   const [todos, setTodos] = useState<TodoState[]>([]);
 
   const todoAddHandler = (text: string) => {

@@ -1,8 +1,7 @@
-import React from 'react';
 import { todoDeleteHandler, useGlobalState } from './TodoStore';
 import styled from 'styled-components';
 
-const TodoList: React.FC = () => {
+const TodoList = () => {
   const [ todos ] = useGlobalState('todos');
 
   console.log('render TodoList', todos);

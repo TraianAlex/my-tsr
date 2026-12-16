@@ -1,4 +1,3 @@
-import React from 'react';
 import { useGlobalState } from './TodoStore';
 
 export const Decoration = () => {

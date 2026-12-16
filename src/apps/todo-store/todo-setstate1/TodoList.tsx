@@ -1,10 +1,9 @@
-import React from 'react';
 import { useSelector } from './store';
 import { todoStore } from './TodoStore';
 import styled from 'styled-components';
 import { todoDeleteHandler } from './Todos';
 
-const TodoList: React.FC = () => {
+const TodoList = () => {
   const todos = useSelector(todoStore, 'todos');
 
   console.log('render TodoList', todos);

@@ -1,11 +1,11 @@
-import React from 'react';
+import { Key } from 'react';
 import { Column, useTable } from 'react-table';
 import BTable from 'react-bootstrap/Table';
 
 /** React 19: keys must not be spread into JSX. */
-function splitKeyProps<T extends { key?: React.Key }>(
+function splitKeyProps<T extends { key?: Key }>(
   props: T,
-): { key?: React.Key; rest: Omit<T, 'key'> } {
+): { key?: Key; rest: Omit<T, 'key'> } {
   const { key, ...rest } = props;
   return { key, rest };
 }

@@ -7,7 +7,7 @@ interface IProps {
   setForm: React.Dispatch<React.SetStateAction<Props['form']>>;
 }
 
-export const Form: React.FC<IProps> = ({ form, setForm }) => {
+export const Form = ({ form, setForm }: IProps) => {
   const [input, setInput] = useState({
     name: '',
     rate: '',

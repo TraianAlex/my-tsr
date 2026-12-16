@@ -1,4 +1,3 @@
-import React from 'react';
 import { SET_USER, todoStore } from './TodoStore';
 import TodoList from './TodoList';
 import NewTodoForm from './NewTodo';
@@ -11,7 +10,7 @@ const { dispatch } = todoStore;
 
 dispatch({ type: SET_USER, value: 'Alex' });
 
-const Todos: React.FC = () => {
+const Todos = () => {
   console.log('render Todos');
 
   return (

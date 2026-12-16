@@ -1,9 +1,8 @@
-import React from 'react';
 import styled from 'styled-components';
 import { IState as IProps } from './WatchList';
 
-export const List: React.FC<IProps> = ({ form }) => {
-  const mapList = (): React.ReactElement[] =>
+export const List = ({ form }: IProps) => {
+  const mapList = () =>
     form.map((i) => (
       <tr key={Math.random()}>
         <td>{i.name}</td>

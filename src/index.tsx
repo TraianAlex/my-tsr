@@ -1,4 +1,4 @@
-import React from 'react';
+import { FC, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import {
@@ -52,10 +52,10 @@ export type NavProps = {
 type LinkState = {
   name: string;
   url: string;
-  component: React.FC<{}>;
+  component: FC<{}>;
 };
 
-const App: React.FC = () => {
+const App = () => {
   const activeClass = 'active';
   const home = useSrefActive('home', {}, activeClass);
   const table = useSrefActive('table', {}, activeClass);
@@ -154,7 +154,7 @@ if (!container) {
 }
 
 createRoot(container).render(
-  <React.StrictMode>
+  <StrictMode>
     <UIRouter
       plugins={[pushStateLocationPlugin]}
       states={[
@@ -176,7 +176,7 @@ createRoot(container).render(
     >
       <App />
     </UIRouter>
-  </React.StrictMode>,
+  </StrictMode>,
 );
 
 // If you want your app to work offline and load faster, you can change

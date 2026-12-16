@@ -1,4 +1,3 @@
-import React from 'react';
 import { useDogProviderState } from './DogDataProvider';
 import ProfileCard from './ProfileCard';
 import Loader from './Loader/Loader';

@@ -1,4 +1,4 @@
-import React from 'react';
+import { ReactNode } from 'react';
 import { CellValue } from 'react-table';
 
 const Genres = ({ values }: CellValue) => {
@@ -6,7 +6,7 @@ const Genres = ({ values }: CellValue) => {
     <>
       {values &&
         values.map(
-          (genre: React.ReactNode, idx: string | number | undefined) => {
+          (genre: ReactNode, idx: string | number | undefined) => {
             return (
               <span key={idx} className="badge text-black-50">
                 {genre}

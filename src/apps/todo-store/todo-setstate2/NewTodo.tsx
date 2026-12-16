@@ -7,7 +7,7 @@ import {
   setCount,
 } from './TodoStore';
 
-const NewTodoForm: React.FC = () => {
+const NewTodoForm = () => {
   const [user] = useGlobalState('user');
   const textInputRef = useRef<HTMLInputElement>(null);
   const listInputRef = useRef<HTMLInputElement>(null);

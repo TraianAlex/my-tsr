@@ -1,4 +1,3 @@
-import React from 'react';
 import styled from 'styled-components';
 
 interface TodoListProps {
@@ -6,7 +5,7 @@ interface TodoListProps {
   onDeleteTodo: (id: string) => void;
 }
 
-const TodoList: React.FC<TodoListProps> = (props) => {
+const TodoList = (props: TodoListProps) => {
   return (
     <ListStyled>
       {props.items.map((todo) => (

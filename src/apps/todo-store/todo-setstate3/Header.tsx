@@ -1,4 +1,3 @@
-import React from 'react';
 import { dayOfYear, pause, randomColor } from './utils';
 import { setSubTitle, useStore } from './TodoStore';
 

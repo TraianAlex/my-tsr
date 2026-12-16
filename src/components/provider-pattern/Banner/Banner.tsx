@@ -1,4 +1,3 @@
-import React from 'react';
 import { Wrapper } from './Atoms';
 
 interface Props {
@@ -6,7 +5,7 @@ interface Props {
   subtitle: string;
 }
 
-const Banner: React.FC<Props> = ({ title, subtitle }): React.ReactElement => (
+const Banner= ({ title, subtitle }: Props) => (
   <Wrapper>
     <h1 className="text-3xl font-bold leading-7 text-black sm:text-4xl sm:leading-9 sm:truncate mt-5">
       {title}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, createContext, useContext } from 'react';
+import { useState, useEffect, createContext, useContext } from 'react';
 import { IDog, Status } from './dog.interface';
 import DATA from '../../utils/data-dog';
 
@@ -39,9 +39,7 @@ export function useDogProviderState() {
   return context;
 }
 
-const DogDataProvider: React.FC<{ children?: React.ReactNode }> = ({
-  children,
-}): React.ReactElement => {
+const DogDataProvider = ({ children }: { children?: any }) => {
   const [state, setState] = useState<State>(initState);
 
   useEffect(() => {

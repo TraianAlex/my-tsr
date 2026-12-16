@@ -1,4 +1,3 @@
-import React from 'react';
 import styled from 'styled-components';
 import { IState as Props } from './ListInvited';
 
@@ -6,8 +5,8 @@ interface IProps {
   people: Props['people'];
 }
 
-const List: React.FC<IProps> = ({ people }) => {
-  const renderList = (): React.ReactElement[] => {
+const List = ({ people }: IProps) => {
+  const renderList = () => {
     return people.map((person) => {
       return (
         <li key={person.name + person.age} className="List">

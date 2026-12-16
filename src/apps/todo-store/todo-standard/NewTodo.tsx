@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import styled from 'styled-components';
 
 type NewTodoProps = {
@@ -7,12 +7,12 @@ type NewTodoProps = {
   user: string | undefined;
 };
 
-const NewTodoForm: React.FC<NewTodoProps> = ({ onAddTodo, createList, user }) => {
+const NewTodoForm = ({ onAddTodo, createList, user }: NewTodoProps) => {
   
   const textInputRef = useRef<HTMLInputElement>(null);
   const listInputRef = useRef<HTMLInputElement>(null);
 
-  const todoSubmitHandler = (event: React.FormEvent) => {
+  const todoSubmitHandler = (event: any) => {
     event.preventDefault();
     const enteredText = textInputRef.current!.value;
     if (enteredText === '') {
@@ -23,7 +23,7 @@ const NewTodoForm: React.FC<NewTodoProps> = ({ onAddTodo, createList, user }) =>
     textInputRef.current!.value = '';
   };
 
-  const createListHandler = (event: React.FormEvent) => {
+  const createListHandler = (event: any) => {
     event.preventDefault();
     const enteredText = listInputRef.current!.value;
     if (enteredText === '') {

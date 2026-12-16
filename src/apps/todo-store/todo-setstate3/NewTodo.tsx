@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import styled from 'styled-components';
 import {
   useStore,
@@ -9,12 +9,12 @@ import {
   setCount2,
 } from './TodoStore';
 
-const NewTodoForm: React.FC = () => {
+const NewTodoForm = () => {
   const [user] = useStore('user');
   const textInputRef = useRef<HTMLInputElement>(null);
   const listInputRef = useRef<HTMLInputElement>(null);
 
-  const todoSubmitHandler = (event: React.FormEvent) => {
+  const todoSubmitHandler = (event: any) => {
     event.preventDefault();
     const enteredText = textInputRef.current!.value;
     if (enteredText === '') {
@@ -25,7 +25,7 @@ const NewTodoForm: React.FC = () => {
     textInputRef.current!.value = '';
   };
 
-  const createListHandler = (event: React.FormEvent) => {
+  const createListHandler = (event: any) => {
     event.preventDefault();
     const enteredText = listInputRef.current!.value;
     if (enteredText === '') {

@@ -1,5 +1,4 @@
-import React from 'react';
-import { useStore } from './TodoStore';
+  import { useStore } from './TodoStore';
 
 export const Count = () => {
   const [count] = useStore('count');

@@ -1,4 +1,3 @@
-import React from 'react';
 import { useTest2 } from './TodoStore';
 import { Decoration } from './Decoration';
 
