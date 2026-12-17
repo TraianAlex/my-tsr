@@ -38,7 +38,7 @@ const localEnv: Record<SecretName, string | undefined> = {
     process.env.REACT_APP_GOOGLE_SERVICE_PRIVATE_KEY,
 };
 
-export function secret(name: SecretName, env: Env = process.env as unknown as Env): string | undefined {
+export function secret(name: SecretName, env: Env): string | undefined {
   if (process.env.NODE_ENV === 'production') {
     return envProd(env)[name];
   }
