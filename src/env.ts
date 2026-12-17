@@ -1,5 +1,3 @@
-import { env as deployedEnv } from 'cloudflare:workers';
-
 export type SecretName =
   | 'REACT_APP_GOOGLE_GEOCODING_API_KEY'
   | 'REACT_APP_SPREADSHEET_ID'
@@ -7,7 +5,12 @@ export type SecretName =
   | 'REACT_APP_GOOGLE_CLIENT_EMAIL'
   | 'REACT_APP_GOOGLE_SERVICE_PRIVATE_KEY';
 
-const localEnv: Record<SecretName, string | undefined> = {
+/**
+ * Each property is read directly so the build can inline it.
+ * Locally those values come from `.env`.
+ * On Cloudflare they come from the build variables of the same name.
+ */
+const env: Record<SecretName, string | undefined> = {
   REACT_APP_GOOGLE_GEOCODING_API_KEY:
     process.env.REACT_APP_GOOGLE_GEOCODING_API_KEY,
   REACT_APP_SPREADSHEET_ID: process.env.REACT_APP_SPREADSHEET_ID,
@@ -17,13 +20,6 @@ const localEnv: Record<SecretName, string | undefined> = {
     process.env.REACT_APP_GOOGLE_SERVICE_PRIVATE_KEY,
 };
 
-/**
- * Local CRA reads `.env` through `process.env`.
- * A deployed Worker reads only `env.<secret>` and does not fall back.
- */
 export function secret(name: SecretName): string | undefined {
-  if (process.env.NODE_ENV !== 'production') {
-    return localEnv[name];
-  }
-  return deployedEnv[name];
+  return env[name];
 }
