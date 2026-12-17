@@ -6,6 +6,11 @@ declare namespace NodeJS {
   interface ProcessEnv {
     readonly NODE_ENV: 'development' | 'production' | 'test';
     readonly PUBLIC_URL: string;
+    readonly REACT_APP_GOOGLE_GEOCODING_API_KEY?: string;
+    readonly REACT_APP_SPREADSHEET_ID?: string;
+    readonly REACT_APP_SHEET_ID?: string;
+    readonly REACT_APP_GOOGLE_CLIENT_EMAIL?: string;
+    readonly REACT_APP_GOOGLE_SERVICE_PRIVATE_KEY?: string;
   }
 }
 

@@ -3,6 +3,7 @@ import { ChangeEvent, FormEvent, useState } from 'react';
 import axios from 'axios';
 import styled from 'styled-components';
 import { Container } from 'react-bootstrap';
+import { secret } from '../env';
 
 type GoogleGeocodingResponse = {
   results: { geometry: { location: { lat: number; lng: number } } }[];
@@ -22,7 +23,7 @@ export default function Map() {
       .get<GoogleGeocodingResponse>(
         `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURI(
           address,
-        )}&key=${process.env.REACT_APP_GOOGLE_GEOCODING_API_KEY}`,
+        )}&key=${secret('REACT_APP_GOOGLE_GEOCODING_API_KEY')}`,
       )
       .then((response) => {
         console.log(response);

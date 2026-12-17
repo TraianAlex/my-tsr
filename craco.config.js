@@ -1,3 +1,4 @@
+const path = require('path');
 const webpack = require('webpack');
 
 module.exports = {
@@ -36,11 +37,21 @@ module.exports = {
         'process/browser': require.resolve('process/browser.js'),
       };
 
+      const browserWorkersEnv = path.resolve(
+        __dirname,
+        'src/cloudflare/workers-env.browser.ts',
+      );
+
       webpackConfig.plugins.push(
         new webpack.ProvidePlugin({
           process: 'process/browser.js',
           Buffer: ['buffer', 'Buffer'],
         }),
+        // `cloudflare:` is a URI scheme, so resolve.alias never sees this import.
+        new webpack.NormalModuleReplacementPlugin(
+          /^cloudflare:workers$/,
+          browserWorkersEnv,
+        ),
       );
 
       webpackConfig.ignoreWarnings = [
