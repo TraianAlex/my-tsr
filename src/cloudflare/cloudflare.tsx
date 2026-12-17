@@ -7,7 +7,8 @@ type SearchImage = {
 };
 
 const getImages = async (query: string) => {
-  const url = `https://noisy-cell-af94.traian.workers.dev`;
+  const url = `https://noisy-cell-af94.traian.workers.dev/images`;
+  // const url = `http://localhost:8787/images`;
   const response = await fetch(url, {
     method: 'POST',
     body: JSON.stringify({ query }),
@@ -18,9 +19,31 @@ const getImages = async (query: string) => {
   return response.json();
 };
 
+const healthText = (value: unknown): string =>
+  typeof value === 'string' ? value : JSON.stringify(value);
+
+const getHealth = async () => {
+  const url = `https://noisy-cell-af94.traian.workers.dev/health`;
+  const response = await fetch(url, { method: 'GET' });
+  const body = await response.text();
+  if (!body) {
+    return `${response.status} ${response.statusText}`;
+  }
+  try {
+    const data = JSON.parse(body) as { ok?: unknown };
+    if (data && typeof data === 'object' && 'ok' in data) {
+      return healthText(data.ok);
+    }
+    return healthText(data);
+  } catch {
+    return body;
+  }
+};
+
 export const CloudflareWorkers = () => {
   const [query, setQuery] = useState('guitar');
   const [images, setImages] = useState<SearchImage[]>([]);
+  const [health, setHealth] = useState('');
 
   const searchHandler = async () => {
     const images = await getImages(query);
@@ -29,6 +52,14 @@ export const CloudflareWorkers = () => {
       return;
     }
     setImages(images);
+  };
+
+  const getHealthHandler = async () => {
+    try {
+      setHealth(await getHealth());
+    } catch (error) {
+      setHealth(error instanceof Error ? error.message : 'Health request failed');
+    }
   };
 
   return (
@@ -47,6 +78,14 @@ export const CloudflareWorkers = () => {
       >
         Search
       </button>
+      <button
+        type="submit"
+        onClick={getHealthHandler}
+        className="btn btn-primary mb-2"
+      >
+        Health
+      </button>
+      <div className="text-center text-2xl mb-4">{health}</div>
       <div className="grid grid-cols-3 gap-4">
         {images.map((img) => (
           <a
