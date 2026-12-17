@@ -125,6 +125,7 @@
     "webpack": "^5.97.0",
     "webpack-dev-server": "^4.15.2",
     "webpack-manifest-plugin": "4.1.1",
-    "workbox-webpack-plugin": "6.6.0"
+    "workbox-webpack-plugin": "6.6.0",
+    "wrangler": "^4.175.0"
   }
 }
