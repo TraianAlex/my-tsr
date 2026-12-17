@@ -1,17 +1,11 @@
 import { GoogleSpreadsheet } from 'google-spreadsheet';
 import { secret } from '../../env';
 import { setTitle } from './sheetStore';
-import { env } from 'process';
 
-const SPREADSHEET_ID = secret(
-  'REACT_APP_SPREADSHEET_ID',
-  env as unknown as Env,
-);
-//const SHEET_ID = secret('REACT_APP_SHEET_ID', env as unknown as Env) || 0;
-const CLIENT_EMAIL =
-  secret('REACT_APP_GOOGLE_CLIENT_EMAIL', env as unknown as Env) || '';
-const PRIVATE_KEY =
-  secret('REACT_APP_GOOGLE_SERVICE_PRIVATE_KEY', env as unknown as Env) || '';
+const SPREADSHEET_ID = secret('REACT_APP_SPREADSHEET_ID');
+//const SHEET_ID = secret('REACT_APP_SHEET_ID') || 0;
+const CLIENT_EMAIL = secret('REACT_APP_GOOGLE_CLIENT_EMAIL') || '';
+const PRIVATE_KEY = secret('REACT_APP_GOOGLE_SERVICE_PRIVATE_KEY') || '';
 
 const doc = new GoogleSpreadsheet(SPREADSHEET_ID);
 const title = 'experiences';
