@@ -1,4 +1,4 @@
-import shortId from "shortid";
+// import shortId from "shortid";
 
 /**
  * @function generateUniqueKey()
@@ -24,4 +24,4 @@ import shortId from "shortid";
  *    list.map(item => <li key={generateUniqueKey()}>item</li>)
  *  </ul>
  * */
-export const generateUniqueKey = (): string => shortId.generate();
+// export const generateUniqueKey = (): string => shortId.generate();
