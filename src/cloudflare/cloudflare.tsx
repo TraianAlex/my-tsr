@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { secret } from '../env';
 
 type SearchImage = {
   id: string;
@@ -7,7 +8,7 @@ type SearchImage = {
 };
 
 const getImages = async (query: string) => {
-  const url = `https://noisy-cell-af94.traian.workers.dev/images`;
+  const url = `${secret('REACT_APP_CLOUDFLARE_WORKERS_URL')}/images`;
   // const url = `http://localhost:8787/images`;
   const response = await fetch(url, {
     method: 'POST',
@@ -23,7 +24,7 @@ const healthText = (value: unknown): string =>
   typeof value === 'string' ? value : JSON.stringify(value);
 
 const getHealth = async () => {
-  const url = `https://noisy-cell-af94.traian.workers.dev/health`;
+  const url = `${secret('REACT_APP_CLOUDFLARE_WORKERS_URL')}/health`;
   const response = await fetch(url, { method: 'GET' });
   const body = await response.text();
   if (!body) {
@@ -58,7 +59,9 @@ export const CloudflareWorkers = () => {
     try {
       setHealth(await getHealth());
     } catch (error) {
-      setHealth(error instanceof Error ? error.message : 'Health request failed');
+      setHealth(
+        error instanceof Error ? error.message : 'Health request failed',
+      );
     }
   };
 

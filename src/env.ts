@@ -3,7 +3,8 @@ export type SecretName =
   | 'REACT_APP_SPREADSHEET_ID'
   | 'REACT_APP_SHEET_ID'
   | 'REACT_APP_GOOGLE_CLIENT_EMAIL'
-  | 'REACT_APP_GOOGLE_SERVICE_PRIVATE_KEY';
+  | 'REACT_APP_GOOGLE_SERVICE_PRIVATE_KEY'
+  | 'REACT_APP_CLOUDFLARE_WORKERS_URL';
 
 /**
  * Each property is read directly so the build can inline it.
@@ -18,6 +19,8 @@ const env: Record<SecretName, string | undefined> = {
   REACT_APP_GOOGLE_CLIENT_EMAIL: process.env.REACT_APP_GOOGLE_CLIENT_EMAIL,
   REACT_APP_GOOGLE_SERVICE_PRIVATE_KEY:
     process.env.REACT_APP_GOOGLE_SERVICE_PRIVATE_KEY,
+  REACT_APP_CLOUDFLARE_WORKERS_URL:
+    process.env.REACT_APP_CLOUDFLARE_WORKERS_URL,
 };
 
 export function secret(name: SecretName): string | undefined {
